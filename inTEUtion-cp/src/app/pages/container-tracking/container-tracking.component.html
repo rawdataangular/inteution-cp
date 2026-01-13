@@ -1,0 +1,186 @@
+<div class="container-tracking-page">
+  <div class="container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1 class="page-title">Track Your Container</h1>
+      <p class="page-subtitle">
+        Search for your container status using Container Number, Booking Number, or BL Number
+      </p>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-section card">
+      <div class="search-type-selector">
+        <button
+          type="button"
+          class="search-type-btn"
+          [class.active]="searchType() === 'container'"
+          (click)="onSearchTypeChange('container')"
+        >
+          Container Number
+        </button>
+        <button
+          type="button"
+          class="search-type-btn"
+          [class.active]="searchType() === 'booking'"
+          (click)="onSearchTypeChange('booking')"
+        >
+          Booking Number
+        </button>
+        <button
+          type="button"
+          class="search-type-btn"
+          [class.active]="searchType() === 'bl'"
+          (click)="onSearchTypeChange('bl')"
+        >
+          BL Number
+        </button>
+      </div>
+
+      <div class="search-input-group">
+        <input
+          type="text"
+          class="search-input"
+          [placeholder]="getSearchPlaceholder()"
+          [value]="searchValue()"
+          (input)="searchValue.set($any($event.target).value)"
+          (keyup.enter)="onSearch()"
+        />
+        <div class="search-actions">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="onClear()"
+            [disabled]="!searchValue() && searchResults().length === 0"
+          >
+            Clear
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="onSearch()"
+            [disabled]="!searchValue() || isLoading()"
+          >
+            @if (isLoading()) {
+              <span class="spinner"></span>
+              Searching...
+            } @else {
+              Search
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error Message -->
+    @if (error()) {
+      <div class="error-message card">
+        <span class="error-icon">⚠️</span>
+        <p>{{ error() }}</p>
+      </div>
+    }
+
+    <!-- Results Section -->
+    @if (searchResults().length > 0) {
+      <div class="results-section">
+        <h2 class="results-title">
+          Found {{ searchResults().length }} container(s)
+        </h2>
+
+        <div class="results-grid">
+          @for (container of searchResults(); track container.id) {
+            <div class="container-card card">
+              <!-- Card Header -->
+              <div class="card-header">
+                <div class="container-number">
+                  <span class="label">Container Number:</span>
+                  <span class="value">{{ container.containerNumber }}</span>
+                </div>
+                <div class="status-badge" [class]="getStatusClass(container.status)">
+                  <span class="status-icon">{{ getStatusIcon(container.status) }}</span>
+                  <span>{{ container.status }}</span>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="card-body">
+                <div class="info-grid">
+                  <div class="info-item">
+                    <span class="info-label">Booking Number:</span>
+                    <span class="info-value">{{ container.bookingNumber }}</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">BL Number:</span>
+                    <span class="info-value">{{ container.blNumber }}</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Shipping Line:</span>
+                    <span class="info-value">{{ container.shippingLine }}</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Container Type:</span>
+                    <span class="info-value">{{ container.containerType }}</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Origin:</span>
+                    <span class="info-value">{{ container.origin }}</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Destination:</span>
+                    <span class="info-value">{{ container.destination }}</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Current Location:</span>
+                    <span class="info-value">{{ container.currentLocation }}</span>
+                  </div>
+                  @if (container.vesselName) {
+                    <div class="info-item">
+                      <span class="info-label">Vessel:</span>
+                      <span class="info-value">{{ container.vesselName }}</span>
+                    </div>
+                  }
+                  @if (container.estimatedArrival) {
+                    <div class="info-item">
+                      <span class="info-label">Estimated Arrival:</span>
+                      <span class="info-value">{{ formatDate(container.estimatedArrival) }}</span>
+                    </div>
+                  }
+                  @if (container.actualArrival) {
+                    <div class="info-item">
+                      <span class="info-label">Actual Arrival:</span>
+                      <span class="info-value">{{ formatDate(container.actualArrival) }}</span>
+                    </div>
+                  }
+                  @if (container.weight) {
+                    <div class="info-item">
+                      <span class="info-label">Weight:</span>
+                      <span class="info-value">{{ container.weight }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Card Footer -->
+              <div class="card-footer">
+                <span class="last-update">
+                  Last updated: {{ formatDate(container.lastUpdate) }}
+                </span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Empty State -->
+    @if (searchResults().length === 0 && !isLoading() && !error() && !searchValue()) {
+      <div class="empty-state">
+        <div class="empty-state-icon">📦</div>
+        <h3 class="empty-state-title">Start Tracking Your Container</h3>
+        <p class="empty-state-text">
+          Enter your Container Number, Booking Number, or BL Number above to track your shipment status.
+        </p>
+      </div>
+    }
+  </div>
+</div>

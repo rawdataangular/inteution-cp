@@ -1,0 +1,4 @@
+/* Global Styles - Import all style modules */
+@import './styles/variables.css';
+@import './styles/utilities.css';
+@import './styles/animations.css';
