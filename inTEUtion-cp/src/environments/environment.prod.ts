@@ -3,11 +3,29 @@
 The list of file replacements can be found in `angular.json`. */
 
 const PREFIX_WWW = 'www'
+const PREFIX_NEXUS= 'nexus'
+const PREFIX_NEXUSQA= 'nexusqa'
+
 const PREFIX_DEMO = 'demo'
+const PREFIX_DEMO1 = 'demo1'
+const PREFIX_DEMO1CC= 'demo1cc'
+
+
 const PREFIX_PROD = 'prod'
-const PREFIX_QA = 'qa1'
+const PREFIX_PROD1 = 'prod1'
+const PREFIX_PROD1CC= 'prod1cc'
+
+const PREFIX_QA = 'qa'
+const PREFIX_QA1 = 'qa1'
+const PREFIX_QA1CC= 'qa1cc'
+
+const PREFIX_DEV = 'dev'
 const PREFIX_DEV1 = 'dev1'
+const PREFIX_DEV1CC= 'dev1cc'
+
 const PREFIX_LIVE = 'live'
+const PREFIX_LIVE1 = 'live1'
+const PREFIX_LIVE1CC= 'live1cc'
 
 const DOMAIN_NAME = 'devinteution.in'
 
@@ -18,7 +36,7 @@ const url = new URL(currentURL);
 // Get the PREFIX
 const PREFIX = url.hostname.split('.')[0];
 
-let prefix = PREFIX_QA
+let prefix = PREFIX_QA1CC
 let domainName = DOMAIN_NAME
 
 let access_control_origin = `https://${prefix}.${domainName}`

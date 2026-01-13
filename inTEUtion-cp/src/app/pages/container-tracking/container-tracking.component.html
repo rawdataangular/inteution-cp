@@ -38,14 +38,36 @@
       </div>
 
       <div class="search-input-group">
-        <input
-          type="text"
-          class="search-input"
-          [placeholder]="getSearchPlaceholder()"
-          [value]="searchValue()"
-          (input)="searchValue.set($any($event.target).value)"
-          (keyup.enter)="onSearch()"
-        />
+        <div class="input-wrapper">
+          <input
+            type="text"
+            class="search-input"
+            [class.has-results]="showTypeAhead() && typeAheadResults().length > 0"
+            [placeholder]="getSearchPlaceholder()"
+            [value]="searchValue()"
+            (input)="onSearchInput($event)"
+            (keyup.enter)="onSearch()"
+            (focus)="onInputFocus()"
+            (blur)="onInputBlur()"
+          />
+          <!-- Type-ahead Dropdown -->
+          @if (showTypeAhead() && typeAheadResults().length > 0 && searchType() === 'container') {
+            <div class="type-ahead-dropdown">
+              @for (container of typeAheadResults(); track container.id) {
+                <div 
+                  class="type-ahead-item"
+                  (mousedown)="onSelectContainer(container)"
+                >
+                  <div class="type-ahead-number">{{ container.containerNumber }}</div>
+                  <div class="type-ahead-details">
+                    <span class="type-ahead-type">{{ container.containerType }}</span>
+                    <span class="type-ahead-location">{{ container.currentLocation }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
         <div class="search-actions">
           <button
             type="button"

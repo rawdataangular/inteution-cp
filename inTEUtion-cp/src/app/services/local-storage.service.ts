@@ -1,208 +1,466 @@
 import { Injectable } from '@angular/core';
+import { Router } from '@angular/router';
+import { ConstantsService } from './constants.service';
 
-export interface AuthTokenData {
-  id_token: string;
-  access_token: string;
-  refresh_token?: string;
-  expires_in?: number;
-  token_type?: string;
-  user_type?: string;
-}
-
-export interface Office {
-  id: number;
-  name: string;
-  code: string;
-  external_id?: string;
-}
 
 @Injectable({
   providedIn: 'root'
 })
 export class LocalStorageService {
-  private readonly AUTH_TOKEN_KEY = 'auth_token';
-  private readonly USER_NAME_KEY = 'user_name';
-  private readonly USER_ID_KEY = 'user_id';
-  private readonly SELECTED_OFFICE_KEY = 'selected_office';
-  private readonly OFFICE_LIST_KEY = 'office_list';
-  private readonly USER_TYPE_KEY = 'user_type';
-  private readonly REFRESH_TOKEN_CHECK_KEY = 'refresh_token_check';
-  private readonly TOKEN_TIME_KEY = 'token_time';
-  private readonly AUTH_TOKEN_TIME_KEY = 'auth_token_time';
-  private readonly CORPORATE_OFFICE_CODE_KEY = 'corporate_office_code';
+  constructor(readonly constantsService: ConstantsService, readonly router: Router) { }
 
-  /**
-   * Auth Token Methods
-   */
-  async setAuthToken(tokenData: AuthTokenData): Promise<boolean> {
+  private set(key: string, value: any) {
+    localStorage.setItem(key, value);
+  }
+
+  private get(key: string): any {
     try {
-      localStorage.setItem(this.AUTH_TOKEN_KEY, JSON.stringify(tokenData));
-      return true;
+      return localStorage.getItem(key);
     } catch (error) {
-      console.error('Error setting auth token:', error);
+      this.removeAuth()
+      this.router.navigate(['/app-login'])
+      return
+    }
+
+
+  }
+
+  remove(key: string) {
+    localStorage.removeItem(key);
+  }
+
+  setAuthToken(authData: any) {
+    return new Promise<void>(async (resolve, reject) => {
+      let stringifyAuthData = await JSON.stringify(authData)
+      await this.set(this.constantsService.AUTH_TOKEN, stringifyAuthData)
+      resolve()
+    })
+
+  }
+
+  setTokenTime(time: number) {
+    let stringify = JSON.stringify(time)
+    this.set(this.constantsService.TOKEN_TIME, stringify)
+  }
+  getTokenTime() {
+    let parsedJson = JSON.parse(this.get(this.constantsService.TOKEN_TIME));
+    return parsedJson
+  }
+
+  setYard(yardId: number) {
+    let stringifyYardId = JSON.stringify(yardId)
+    this.set(this.constantsService.YARD_ID, stringifyYardId)
+
+  }
+  getyaRardId() {
+    let parsedJson = JSON.parse(this.get(this.constantsService.YARD_ID));
+    return parsedJson
+  }
+    setUserType(userType: string) {
+    this.set(this.constantsService.USER_TYPE, JSON.stringify(userType))
+  }
+
+   getUserType() {
+    return JSON.parse(this.get(this.constantsService.USER_TYPE))
+  }
+
+  setContainer(container: any) {
+    let stringifyContainer = JSON.stringify(container)
+    this.set(this.constantsService.SEARCH_CONTAINER, stringifyContainer)
+  }
+
+  getContainer() {
+    let parsedContainer = JSON.parse(this.get(this.constantsService.SEARCH_CONTAINER));
+    return parsedContainer
+  }
+
+  setScheduledata(data:any){
+    let stringifyData = JSON.stringify(data)
+    this.set(this.constantsService.SEARCH_SCHEDULE,stringifyData)
+  }
+
+  getScheduledata(){
+    let parsedData = JSON.parse(this.get(this.constantsService.SEARCH_SCHEDULE));
+    return parsedData
+  }
+
+
+
+
+  removeContainer(){
+    this.remove(this.constantsService.SEARCH_CONTAINER)
+  }
+
+  getAllAuthData() {
+    let parsedJson = JSON.parse(this.get(this.constantsService.AUTH_TOKEN));
+    return parsedJson
+  }
+
+  getAuthToken() {
+    return this.getAllAuthData()?.access_token
+  }
+
+  getAuthTokenTime() {
+    return this.getAllAuthData()?.expires_in
+  }
+
+
+
+  isAuthTokenAvailable(): boolean {
+    let isVAlid: boolean = false
+    if (this.getAllAuthData() != null) {
+      if (this.getAllAuthData().access_token != null && this.getAllAuthData().access_token != undefined && this.getAllAuthData().access_token != '') {
+        isVAlid = true
+      }
+    }
+    return isVAlid
+  }
+
+  getAuthRefreshToken() {
+    return this.getAllAuthData()?.refresh_token
+  }
+
+  setPermisionSet(permisionSet: any) {
+    this.set(this.constantsService.PER_SET, JSON.stringify(permisionSet))
+  }
+  getPermisionSet() {
+    return JSON.parse(this.get(this.constantsService.PER_SET))
+  }
+  getModuleVicePermisionSet(module: string) {
+    return new Promise((resolve, reject) => {
+      let item = this.getPermisionSet().modules.find((element: any) => {
+        return element.code === module
+      })
+      if (item) {
+        resolve(item)
+      } else {
+        reject({ module: false })
+      }
+    })
+  }
+
+  setOfficeList(office: any) {
+    this.set(this.constantsService.OFFICES, JSON.stringify(office))
+  }
+  getOfficeList() {
+    return JSON.parse(this.get(this.constantsService.OFFICES))
+    // return this.getAllAuthData().offices
+  }
+
+  setRefreshTokenCheck(value:any){
+    this.set(this.constantsService.REFRESH, JSON.stringify(value))
+  }
+  getRefreshTokenCheck() {
+    return JSON.parse(this.get(this.constantsService.REFRESH))
+  }
+
+  getPermissionList(officeID: number) {
+
+    this.getOfficeList().forEach((officeListItem: any) => {
+      if (officeListItem.id == officeID) {
+        return officeListItem.permissions
+      }
+    })
+  }
+  removeAuth() {
+    localStorage.clear()
+  }
+
+
+  getResorceAccess(data: any) {
+    return new Promise((resolve, reject) => {
+      this.getModuleVicePermisionSet(data.module).then((res: any) => {
+        let resorce = res.resources.find((element: any) => {
+          return element.code === data.resource
+        })
+        if (resorce) {
+          resolve(resorce)
+        } else {
+          reject({ resorce: false })
+        }
+      }).catch((err) => {
+        reject(err)
+      })
+    })
+  }
+  getOperationAccess(data: any) {
+    return new Promise((resolve, reject) => {
+      this.getResorceAccess({ module: data.module, resource: data.resource }).then((res: any) => {
+        let operation = res.operations.find((elemet: any) => {
+          return elemet.code === data.operation
+        })
+        if (operation) {
+          resolve(operation)
+        } else {
+          reject({ operation: false })
+        }
+      }).catch((err) => {
+        reject(err)
+      })
+    })
+  }
+
+  setUserId(id: string) {
+    this.set(this.constantsService.USER_ID, id)
+  }
+  getUserId(): string {
+    return this.get(this.constantsService.USER_ID)
+  }
+  setSchedule(schedule_length: string) {
+    this.set(this.constantsService.SCHEDULE_PARAMETER,JSON.stringify(schedule_length))
+    return
+  }
+  getSchedule(): string {
+    return JSON.parse(this.get(this.constantsService.SCHEDULE_PARAMETER))
+  }
+  setUserName(name: string) {
+    this.set(this.constantsService.USER_NAME, name)
+  }
+  getUserName(): string {
+    return this.get(this.constantsService.USER_NAME)
+  }
+
+  setSelectedOffice(office: any) {
+    this.set(this.constantsService.SELECTED_OFFICE, JSON.stringify(office))
+    return
+  }
+  setMoveCode(movecode: any) {
+    this.set(this.constantsService.MOVE_CODES, JSON.stringify(movecode))
+    return
+  }
+  getMoveCodes() {
+    return JSON.parse(this.get(this.constantsService.MOVE_CODES))
+  }
+
+  setContainerDetails(data: any) {
+    this.set(this.constantsService.CONTAINER_DETAILS, JSON.stringify(data))
+    return
+  }
+  getContainerDetails() {
+    return JSON.parse(this.get(this.constantsService.CONTAINER_DETAILS))
+  }
+
+  corporateOffice(check: any) {
+    this.set(this.constantsService.IS_CORPORATE, JSON.stringify(check))
+    return
+  }
+  getCorporateOffice() {
+    return JSON.parse(this.get(this.constantsService.IS_CORPORATE))
+  }
+  getSelectedOffice() {
+    return JSON.parse(this.get(this.constantsService.SELECTED_OFFICE))
+  }
+
+
+
+  setTenantDetails(details: any) {
+    this.set(this.constantsService.TENANT_DETAILS, JSON.stringify(details))
+    return
+  }
+  getTenantDetails() {
+    return JSON.parse(this.get(this.constantsService.TENANT_DETAILS))
+  }
+
+  setTenantLogo(logo: any) {
+    this.set(this.constantsService.TENANT_LOGO, JSON.stringify(logo))
+    return
+  }
+  getTenantLogo() {
+    return JSON.parse(this.get(this.constantsService.TENANT_LOGO))
+  }
+
+  setCorporateOfficeCode(code: any) {
+    this.set(this.constantsService.CORPORATE_OFFICE_CODE,JSON.stringify(code))
+    return
+  }
+
+  getCorporateOfficeCode() {
+    return JSON.parse(this.get(this.constantsService?.CORPORATE_OFFICE_CODE))
+  }
+  setCorporateOfficeCurrency(code: any) {
+    this.set(this.constantsService.CORPORATE_OFFICE_CURRENCY,JSON.stringify(code))
+    return
+  }
+
+  getCorporateOfficeCurrency() {
+    return JSON.parse(this.get(this.constantsService.CORPORATE_OFFICE_CURRENCY))
+  }
+
+  getMultipleOperationAccess(data:any){
+    return new Promise((resolve,reject)=>{
+      let permsions:any={}
+      this.getResorceAccess({
+        module: data.module,
+        resource: data.resource
+      }).then((res: any) => {
+        let permsions: any = {}
+        if (data.operations.length) {
+          data.operations.forEach(async (item: string) => {
+            let result: any = await this.VerifiedResorceOperationAccess(res.operations, item)
+            permsions[item] = result.status
+          })
+          resolve(permsions)
+        } else {
+          res.operations.forEach((item: any) => {
+            permsions[item.code] = true
+          })
+          resolve(permsions)
+        }
+      }).catch((err) => {
+        reject(err)
+      })
+    })
+
+
+  }
+
+  getMultiResorceAccess(data: any) {
+    return new Promise((resolve, reject) => {
+      this.getModuleVicePermisionSet(data.module).then(async (res: any) => {
+        let permisions: any = {}
+        if (data.resources) {
+          await data.resources.forEach(async (item: string) => {
+            let result: any = await this.VerifiedModuleResorceAccess(res.resources, item)
+            permisions[item] = result.status
+          })
+          resolve(permisions)
+        } else {
+          res.resources.forEach((item: any) => {
+            permisions[item.code] = true
+          })
+          resolve(permisions)
+        }
+      }).catch(() => {
+        reject({ error: 'No module access' })
+      })
+    })
+  }
+  VerifiedResorceOperationAccess(operations: any, ops: any) {
+    return new Promise((resolve, reject) => {
+      let operation = operations.find((elemet: any) => {
+        return elemet.code === ops
+      })
+      if (operation) {
+        resolve({ status: true })
+      } else {
+        resolve({ status: false })
+      }
+    })
+  }
+  VerifiedModuleResorceAccess(resorces: any, feature: string) {
+    return new Promise((resolve, reject) => {
+      let resorce = resorces.find((element: any) => {
+        return element.code === feature
+      })
+      if (resorce) {
+        resolve({ status: true })
+      } else {
+        resolve({ status: false })
+      }
+    })
+  }
+
+  getAllOperations(moduleName: string, resourceName: string) {
+    let permissionSet: any = localStorage.getItem(this.constantsService.PER_SET)
+    permissionSet = JSON.parse(permissionSet)
+    let moduleWisePermissionSet: any
+    if (permissionSet) {
+      moduleWisePermissionSet = permissionSet.modules.find((module: any) => {
+        if (module.code == moduleName) {
+          moduleWisePermissionSet = module
+          return true
+        } else {
+          return false
+        }
+      })
+    } else {
+      return {}
+    }
+    let resourceSet: any = {}
+    if (moduleWisePermissionSet) {
+      moduleWisePermissionSet.resources.find((resource: any) => {
+        if (resource.code == resourceName) {
+          resourceSet = resource
+          return true;
+        } else {
+          return false;
+        }
+      })
+    } else {
+      return {}
+    }
+    let operationSet: any = {};
+    if (resourceSet.operations) {
+      resourceSet.operations.forEach((op: any) => {
+        operationSet[op.code] = true
+      });
+    } else {
+      return {}
+    }
+    return operationSet ? operationSet : {}
+  }
+
+  getModuleWisePermissionSet(moduleName: string) {
+    let permissionSet: any = localStorage.getItem(this.constantsService.PER_SET)
+    permissionSet = JSON.parse(permissionSet)
+    let moduleWisePermissionSet: any
+    if (permissionSet) {
+      moduleWisePermissionSet = permissionSet.modules.find((module: any) => {
+        if (module.code == moduleName) {
+          moduleWisePermissionSet = module
+          return true
+        } else {
+          return false
+        }
+      })
+    }
+    return moduleWisePermissionSet ? moduleWisePermissionSet : {}
+  }
+
+  checkIfUserIsLoggedIn(): boolean {
+    if (localStorage.getItem('int_auth_token_key')) {
+      return true;
+    } else {
       return false;
     }
   }
 
-  getAuthToken(): string | null {
-    try {
-      const tokenData = localStorage.getItem(this.AUTH_TOKEN_KEY);
-      if (tokenData) {
-        const parsed = JSON.parse(tokenData);
-        return parsed?.access_token || parsed?.id_token || null;
+  saveIsAgent(office: any) {
+
+    if (office && office.officeType) {
+
+      if (office.officeType === 'OWN OFFICE') {
+        this.set(this.constantsService.IS_AGENT, false);
+      } else {
+        this.set(this.constantsService.IS_AGENT, true);
       }
-      return null;
-    } catch (error) {
-      console.error('Error getting auth token:', error);
-      return null;
+
+    } else {
+      console.error("Invalid office object passed to saveIsAgent");
     }
   }
 
-  getAuthTokenData(): AuthTokenData | null {
-    try {
-      const token = localStorage.getItem(this.AUTH_TOKEN_KEY);
-      return token ? JSON.parse(token) : null;
-    } catch (error) {
-      console.error('Error getting auth token data:', error);
-      return null;
+  getIsAgent(){
+   return JSON.parse(this.get(this.constantsService.IS_AGENT))
+
+  }
+  setMappedPort(port:any,officeId?:number){
+    if (officeId) this.set(this.constantsService.ONLY_MAPPED_PORT_TO_OFFICE+officeId,JSON.stringify(port) )
+     else this.set(this.constantsService.ONLY_MAPPED_PORT_TO_OFFICE,JSON.stringify(port))
+  }
+  removeMappedPort(){
+    localStorage.removeItem(this.constantsService.ONLY_MAPPED_PORT_TO_OFFICE)
+  }
+  getMappedPort(officeId?:number){
+    if(officeId )
+        {return  this.get(this.constantsService.ONLY_MAPPED_PORT_TO_OFFICE+officeId)}
+      else {return this.get(this.constantsService.ONLY_MAPPED_PORT_TO_OFFICE)}
     }
-  }
 
-  getAuthRefreshToken(): string | null {
-    try {
-      const tokenData = localStorage.getItem(this.AUTH_TOKEN_KEY);
-      if (tokenData) {
-        const parsed = JSON.parse(tokenData);
-        return parsed?.refresh_token || null;
-      }
-      return null;
-    } catch (error) {
-      console.error('Error getting refresh token:', error);
-      return null;
-    }
+  setPrimaryOfficeWithPort(office:any,portId:number){
+     this.set(this.constantsService.PRIMARY_OFFICE_OF_PORT+portId,JSON.stringify(office) )
   }
-
-  getAuthTokenTime(): number | null {
-    const time = localStorage.getItem(this.AUTH_TOKEN_TIME_KEY);
-    return time ? parseInt(time, 10) : null;
-  }
-
-  setAuthTokenTime(time: number): void {
-    localStorage.setItem(this.AUTH_TOKEN_TIME_KEY, String(time));
-  }
-
-  isAuthTokenAvailable(): boolean {
-    return this.getAuthToken() !== null;
-  }
-
-  removeAuth(): void {
-    localStorage.removeItem(this.AUTH_TOKEN_KEY);
-    localStorage.removeItem(this.USER_NAME_KEY);
-    localStorage.removeItem(this.USER_ID_KEY);
-    localStorage.removeItem(this.SELECTED_OFFICE_KEY);
-    localStorage.removeItem(this.OFFICE_LIST_KEY);
-    localStorage.removeItem(this.USER_TYPE_KEY);
-    localStorage.removeItem(this.TOKEN_TIME_KEY);
-    localStorage.removeItem(this.AUTH_TOKEN_TIME_KEY);
-  }
-
-  hasAuth(): boolean {
-    return this.isAuthTokenAvailable();
-  }
-
-  getCorporateOfficeCode(): string {
-    return localStorage.getItem(this.CORPORATE_OFFICE_CODE_KEY) || '';
-  }
-
-  setCorporateOfficeCode(code: string): void {
-    localStorage.setItem(this.CORPORATE_OFFICE_CODE_KEY, code);
-  }
-
-  /**
-   * User Methods
-   */
-  setUserName(username: string): void {
-    localStorage.setItem(this.USER_NAME_KEY, username);
-  }
-
-  getUserName(): string | null {
-    return localStorage.getItem(this.USER_NAME_KEY);
-  }
-
-  setUserId(userId: string | number): void {
-    localStorage.setItem(this.USER_ID_KEY, String(userId));
-  }
-
-  getUserId(): string | null {
-    return localStorage.getItem(this.USER_ID_KEY);
-  }
-
-  setUserType(userType: string): void {
-    localStorage.setItem(this.USER_TYPE_KEY, userType);
-  }
-
-  getUserType(): string | null {
-    return localStorage.getItem(this.USER_TYPE_KEY);
-  }
-
-  /**
-   * Office Methods
-   */
-  setSelectedOffice(office: Office): void {
-    localStorage.setItem(this.SELECTED_OFFICE_KEY, JSON.stringify(office));
-  }
-
-  getSelectedOffice(): Office | null {
-    try {
-      const office = localStorage.getItem(this.SELECTED_OFFICE_KEY);
-      return office ? JSON.parse(office) : null;
-    } catch (error) {
-      console.error('Error getting selected office:', error);
-      return null;
-    }
-  }
-
-  setOfficeList(offices: Office[]): void {
-    localStorage.setItem(this.OFFICE_LIST_KEY, JSON.stringify(offices));
-  }
-
-  getOfficeList(): Office[] {
-    try {
-      const offices = localStorage.getItem(this.OFFICE_LIST_KEY);
-      return offices ? JSON.parse(offices) : [];
-    } catch (error) {
-      console.error('Error getting office list:', error);
-      return [];
-    }
-  }
-
-  /**
-   * Refresh Token Check
-   */
-  setRefreshTokenCheck(value: boolean): void {
-    localStorage.setItem(this.REFRESH_TOKEN_CHECK_KEY, String(value));
-  }
-
-  getRefreshTokenCheck(): boolean {
-    return localStorage.getItem(this.REFRESH_TOKEN_CHECK_KEY) === 'true';
-  }
-
-  /**
-   * Token Time
-   */
-  setTokenTime(time: number): void {
-    localStorage.setItem(this.TOKEN_TIME_KEY, String(time));
-  }
-
-  getTokenTime(): number | null {
-    const time = localStorage.getItem(this.TOKEN_TIME_KEY);
-    return time ? parseInt(time, 10) : null;
-  }
-
-  /**
-   * Clear all storage
-   */
-  clearAll(): void {
-    localStorage.clear();
+  getPrimaryOfficeOfPort(portId:number){
+      return  this.get(this.constantsService.PRIMARY_OFFICE_OF_PORT+portId)
   }
 }

@@ -1,4 +1,4 @@
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, inject, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ContainerTrackingService, ContainerStatus } from '../../services/container-tracking.service';
@@ -18,11 +18,32 @@ export class ContainerTrackingComponent {
   searchResults = this.trackingService.getSearchResults();
   isLoading = this.trackingService.getIsLoading();
   error = this.trackingService.getError();
+  typeAheadResults = this.trackingService.getTypeAheadResults();
+  showTypeAhead = this.trackingService.getShowTypeAhead();
+
+  constructor() {
+    // Watch for search value changes and trigger type-ahead for container search
+    effect(() => {
+      const value = this.searchValue();
+      const type = this.searchType();
+      
+      if (type === 'container' && value && value.length >= 2) {
+        this.trackingService.searchTypeAhead(value);
+      } else if (type === 'container') {
+        this.trackingService.hideTypeAhead();
+      }
+    });
+  }
 
   onSearchTypeChange(type: 'container' | 'booking' | 'bl'): void {
     this.searchType.set(type);
     this.searchValue.set('');
     this.trackingService.clearSearch();
+  }
+
+  onSearchInput(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    this.searchValue.set(value);
   }
 
   onSearch(): void {
@@ -47,9 +68,28 @@ export class ContainerTrackingComponent {
     }
   }
 
+  onSelectContainer(container: ContainerStatus): void {
+    this.searchValue.set(container.containerNumber);
+    this.trackingService.selectContainer(container);
+  }
+
   onClear(): void {
     this.searchValue.set('');
     this.trackingService.clearSearch();
+  }
+
+  onInputFocus(): void {
+    // Show type-ahead if there are results and value exists
+    if (this.searchValue() && this.typeAheadResults().length > 0) {
+      this.trackingService.getShowTypeAhead();
+    }
+  }
+
+  onInputBlur(): void {
+    // Hide type-ahead after a small delay to allow click events
+    setTimeout(() => {
+      this.trackingService.hideTypeAhead();
+    }, 200);
   }
 
   getStatusClass(status: ContainerStatus['status']): string {
@@ -57,7 +97,9 @@ export class ContainerTrackingComponent {
       'In Transit': 'status-in-transit',
       'At Port': 'status-at-port',
       'Delivered': 'status-delivered',
-      'Customs Hold': 'status-customs-hold'
+      'Customs Hold': 'status-customs-hold',
+      'ACTIVE': 'status-in-transit',
+      'INACTIVE': 'status-at-port'
     };
     return statusMap[status] || '';
   }
@@ -67,24 +109,30 @@ export class ContainerTrackingComponent {
       'In Transit': '🚢',
       'At Port': '⚓',
       'Delivered': '✅',
-      'Customs Hold': '⚠️'
+      'Customs Hold': '⚠️',
+      'ACTIVE': '🚢',
+      'INACTIVE': '⚓'
     };
     return iconMap[status] || '';
   }
 
   formatDate(dateString?: string): string {
     if (!dateString) return 'N/A';
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { 
-      year: 'numeric', 
-      month: 'short', 
-      day: 'numeric' 
-    });
+    try {
+      const date = new Date(dateString);
+      return date.toLocaleDateString('en-US', { 
+        year: 'numeric', 
+        month: 'short', 
+        day: 'numeric' 
+      });
+    } catch {
+      return dateString;
+    }
   }
 
   getSearchPlaceholder(): string {
     const placeholders = {
-      container: 'Enter Container Number (e.g., MSKU1234567)',
+      container: 'Enter Container Number (e.g., INTU45684)',
       booking: 'Enter Booking Number (e.g., BK2024001)',
       bl: 'Enter BL Number (e.g., BL2024001)'
     };
