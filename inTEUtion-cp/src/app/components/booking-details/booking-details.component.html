@@ -161,49 +161,60 @@
       <!-- Events Timeline -->
       @if (container.events && container.events.length > 0) {
       <div class="events-timeline">
-        <h4 class="timeline-title">Tracking Events</h4>
-        <div class="timeline">
-          @for (event of container.events; track event.id) {
-          <div class="timeline-item">
-            <div class="timeline-marker" [class]="getEventStatusClass(event.eventCode)">
-              <span class="event-icon">{{ getEventIcon(event.eventCode) }}</span>
-            </div>
-            <div class="timeline-content">
-              <div class="event-header">
-                <span class="event-name">{{ event.eventName }}</span>
-                <span class="event-date">{{ formatDate(event.eventDate) }}</span>
+        <div class="timeline-header">
+          <h4 class="timeline-title">
+            Tracking History
+            <span class="event-count-badge">{{ container.events.length }} Events</span>
+          </h4>
+        </div>
+
+        <div class="timeline-scroll-area">
+          <div class="timeline">
+            @for (event of sortEvents(container.events); track event.id) {
+            <div class="timeline-item">
+              <div class="timeline-marker" [class]="getEventStatusClass(event.eventCode)">
+                <span class="event-icon">{{ getEventIcon(event.eventCode) }}</span>
               </div>
-              <div class="event-description">{{ event.eventDescription }}</div>
-              <div class="event-details">
-                @if (event.officeName) {
-                <span class="detail-item">
-                  <strong>Office:</strong> {{ event.officeName }}
-                </span>
-                }
-                @if (event.portName) {
-                <span class="detail-item">
-                  <strong>Port:</strong> {{ event.portName }}
-                </span>
-                }
-                @if (event.yardName) {
-                <span class="detail-item">
-                  <strong>Yard:</strong> {{ event.yardName }}
-                </span>
-                }
-                @if (event.vesselName) {
-                <span class="detail-item">
-                  <strong>Vessel:</strong> {{ event.vesselName }}
-                </span>
-                }
-                @if (event.voyage) {
-                <span class="detail-item">
-                  <strong>Voyage:</strong> {{ event.voyage }}
-                </span>
-                }
+              <div class="timeline-content">
+                <div class="event-header">
+                  <span class="event-name">
+                    {{ event.eventName }}
+                    <span class="event-code-suffix">({{ event.eventCode }})</span>
+                  </span>
+                  <span class="event-date">{{ formatDate(event.eventDate) }}</span>
+                </div>
+                <!-- Description removed to reduce height as requested -->
+                <div class="event-details">
+                  @if (event.officeName) {
+                  <span class="detail-item">
+                    <strong>Office:</strong> {{ event.officeName }}
+                  </span>
+                  }
+                  @if (event.portName) {
+                  <span class="detail-item">
+                    <strong>Port:</strong> {{ event.portName }}
+                  </span>
+                  }
+                  @if (event.yardName) {
+                  <span class="detail-item">
+                    <strong>Yard:</strong> {{ event.yardName }}
+                  </span>
+                  }
+                  @if (event.vesselName) {
+                  <span class="detail-item">
+                    <strong>Vessel:</strong> {{ event.vesselName }}
+                  </span>
+                  }
+                  @if (event.voyage) {
+                  <span class="detail-item">
+                    <strong>Voyage:</strong> {{ event.voyage }}
+                  </span>
+                  }
+                </div>
               </div>
             </div>
+            }
           </div>
-          }
         </div>
       </div>
       } @else {

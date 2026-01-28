@@ -43,11 +43,49 @@ export class BookingDetailsComponent {
 
   getEventIcon(eventCode: string): string {
     const iconMap: Record<string, string> = {
-      'OFO': '🚢',
-      'DSO': '⚓',
+      // Discharge Events
+      'EMD': '⚓',
+      'IFD': '⚓',
+      'IFO': '⚓',
+      'TSF': '⚓',
+      'TSM': '⚓',
+
+      // EMM/DMM Events (Empty Return)
+      'DMM': '✅',
       'EMM': '✅',
+
+      // Inbound Events
+      'DCO': '🚚',
+      'EMY': '🚚',
+      'SED': '🚚',
+
+      // Onboard Movements
+      'BEM': '🚢',
+      'BFF': '🚢',
+      'TEM': '🚢',
+      'TFF': '🚢',
+
+      // Outbound Events
+      'OEM': '📤',
+      'OFO': '📤',
+
+      // Shipper Events
+      'DSO': '📦',
+      'ESO': '📦',
+
+      // Other
       'CUSTOMS_HOLD': '⚠️'
     };
     return iconMap[eventCode] || '📦';
+  }
+
+  sortEvents(events: EventHeader[]): EventHeader[] {
+    if (!events) return [];
+    return [...events].sort((a, b) => {
+      // Sort descending (newest first)
+      const dateA = new Date(a.eventDate).getTime();
+      const dateB = new Date(b.eventDate).getTime();
+      return dateB - dateA;
+    });
   }
 }
