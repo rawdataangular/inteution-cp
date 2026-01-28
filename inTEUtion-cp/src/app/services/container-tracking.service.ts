@@ -382,10 +382,9 @@ export class ContainerTrackingService {
           events: events
         };
 
-        this.containersWithEvents.set([containerInfo]);
-
         // Fetch booking details if booking ID exists
         if (bookingIds.length > 0) {
+          this.containersWithEvents.set([containerInfo]);
           const bookingId = bookingIds[0]; // Use first booking ID
           this.getBookingDetails(bookingId).subscribe({
             next: (booking) => {
@@ -399,6 +398,7 @@ export class ContainerTrackingService {
           });
         } else {
           this.isLoadingBooking.set(false);
+          this.error.set('TRACKING_PAGE.ERRORS.NO_BOOKING_FOUND');
         }
       },
       error: (error) => {

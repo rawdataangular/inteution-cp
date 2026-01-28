@@ -55,6 +55,9 @@
         "EMPTY_STATE": {
             "TITLE": "Start Tracking Your Container",
             "TEXT": "Enter your Container Number, Booking Number, or BL Number above to track your shipment status."
+        },
+        "ERRORS": {
+            "NO_BOOKING_FOUND": "Bookings are not available. Please try another container number."
         }
     }
 }

@@ -65,7 +65,7 @@
     @if (error()) {
     <div class="error-message card">
       <span class="error-icon">⚠️</span>
-      <p>{{ error() }}</p>
+      <p>{{ error() | translate }}</p>
     </div>
     }
 
