@@ -3,9 +3,11 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BookingDetails, ContainerWithEvents, EventHeader } from '../../services/container-tracking.service';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @Component({
   selector: 'app-booking-details',
-  imports: [CommonModule],
+  imports: [CommonModule, TranslateModule],
   templateUrl: './booking-details.component.html',
   styleUrl: './booking-details.component.css'
 })

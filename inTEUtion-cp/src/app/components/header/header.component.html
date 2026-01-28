@@ -2,9 +2,16 @@
   <div class="container">
     <div class="header-content">
       <div class="logo-section">
-        <h1 class="logo-text">{{ appName }}</h1>
+        <h1 class="logo-text">{{ 'HEADER.APP_TITLE' | translate }}</h1>
       </div>
       <nav class="nav-section">
+        <div class="lang-selector-wrapper">
+          <select #langSelect (change)="changeLanguage(langSelect.value)" [value]="translate.currentLang"
+            class="lang-select">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+          </select>
+        </div>
         <app-theme-toggle></app-theme-toggle>
       </nav>
     </div>

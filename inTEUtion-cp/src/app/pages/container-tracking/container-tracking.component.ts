@@ -4,24 +4,26 @@ import { FormsModule } from '@angular/forms';
 import { ContainerTrackingService, ContainerStatus } from '../../services/container-tracking.service';
 import { BookingDetailsComponent } from '../../components/booking-details/booking-details.component';
 
+import { TranslateModule } from '@ngx-translate/core';
+
 @Component({
   selector: 'app-container-tracking',
-  imports: [CommonModule, FormsModule, BookingDetailsComponent],
+  imports: [CommonModule, FormsModule, BookingDetailsComponent, TranslateModule],
   templateUrl: './container-tracking.component.html',
   styleUrl: './container-tracking.component.css'
 })
 export class ContainerTrackingComponent {
   private trackingService = inject(ContainerTrackingService);
-  
+
   searchType = signal<'container' | 'booking' | 'bl'>('container');
   searchValue = signal<string>('');
-  
+
   searchResults = this.trackingService.getSearchResults();
   isLoading = this.trackingService.getIsLoading();
   error = this.trackingService.getError();
   typeAheadResults = this.trackingService.getTypeAheadResults();
   showTypeAhead = this.trackingService.getShowTypeAhead();
-  
+
   // Booking details
   bookingDetails = this.trackingService.getBookingDetailsSignal();
   containersWithEvents = this.trackingService.getContainersWithEvents();
@@ -32,7 +34,7 @@ export class ContainerTrackingComponent {
     effect(() => {
       const value = this.searchValue();
       const type = this.searchType();
-      
+
       if (type === 'container' && value && value.length >= 2) {
         this.trackingService.searchTypeAhead(value);
       } else if (type === 'container') {
@@ -54,13 +56,13 @@ export class ContainerTrackingComponent {
 
   onSearch(): void {
     const value = this.searchValue().trim();
-    
+
     if (!value) {
       return;
     }
 
     const type = this.searchType();
-    
+
     switch (type) {
       case 'container':
         this.trackingService.searchByContainerNumber(value);
@@ -126,10 +128,10 @@ export class ContainerTrackingComponent {
     if (!dateString) return 'N/A';
     try {
       const date = new Date(dateString);
-      return date.toLocaleDateString('en-US', { 
-        year: 'numeric', 
-        month: 'short', 
-        day: 'numeric' 
+      return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
       });
     } catch {
       return dateString;
@@ -138,9 +140,9 @@ export class ContainerTrackingComponent {
 
   getSearchPlaceholder(): string {
     const placeholders = {
-      container: 'Enter Container Number (e.g., INTU45684)',
-      booking: 'Enter Booking Number (e.g., BK2024001)',
-      bl: 'Enter BL Number (e.g., BL2024001)'
+      container: 'TRACKING_PAGE.PLACEHOLDERS.CONTAINER',
+      booking: 'TRACKING_PAGE.PLACEHOLDERS.BOOKING',
+      bl: 'TRACKING_PAGE.PLACEHOLDERS.BL'
     };
     return placeholders[this.searchType()];
   }

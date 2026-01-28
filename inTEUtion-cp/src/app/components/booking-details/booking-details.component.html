@@ -6,7 +6,7 @@
   <div class="booking-card card compact-view">
     <div class="booking-header-compact">
       <div class="header-main">
-        <h2 class="booking-title">Booking Details</h2>
+        <h2 class="booking-title">{{ 'BOOKING.DETAILS_TITLE' | translate }}</h2>
         <span class="booking-ref-pill">{{ bookingDetails.number }}</span>
       </div>
       <div class="booking-status-badge" [class.status-active]="true">
@@ -18,19 +18,19 @@
       <!-- Row 1: Key Refs -->
       <div class="info-row">
         <div class="info-item">
-          <label>Official Number</label>
+          <label>{{ 'BOOKING.OFFICIAL_NUMBER' | translate }}</label>
           <div class="value highlight">{{ bookingDetails.officialNumber || bookingDetails.number }}</div>
         </div>
         <div class="info-item">
-          <label>Booking Date</label>
+          <label>{{ 'BOOKING.BOOKING_DATE' | translate }}</label>
           <div class="value">{{ formatDate(bookingDetails.bookingDate) }}</div>
         </div>
         <div class="info-item">
-          <label>Line</label>
+          <label>{{ 'BOOKING.LINE' | translate }}</label>
           <div class="value">{{ bookingDetails.lineCode || 'N/A' }}</div>
         </div>
         <div class="info-item">
-          <label>Quotation</label>
+          <label>{{ 'BOOKING.QUOTATION' | translate }}</label>
           <div class="value">{{ bookingDetails.quotationOfficialNumber || bookingDetails.quotationNumber }}</div>
         </div>
       </div>

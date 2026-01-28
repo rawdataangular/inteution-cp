@@ -2,9 +2,9 @@
   <div class="container">
     <!-- Page Header -->
     <div class="page-header">
-      <h1 class="page-title">Track Your Container</h1>
+      <h1 class="page-title">{{ 'TRACKING_PAGE.TITLE' | translate }}</h1>
       <p class="page-subtitle">
-        Search for your container status using Container Number, Booking Number, or BL Number
+        {{ 'TRACKING_PAGE.SUBTITLE' | translate }}
       </p>
     </div>
 
@@ -13,7 +13,7 @@
       <div class="search-type-selector">
         <button type="button" class="search-type-btn" [class.active]="searchType() === 'container'"
           (click)="onSearchTypeChange('container')">
-          Container Number
+          {{ 'TRACKING_PAGE.SEARCH_TYPE.CONTAINER' | translate }}
         </button>
         <!-- <button type="button" class="search-type-btn" [class.active]="searchType() === 'booking'"
           (click)="onSearchTypeChange('booking')">
@@ -28,7 +28,7 @@
       <div class="search-input-group">
         <div class="input-wrapper">
           <input type="text" class="search-input" [class.has-results]="showTypeAhead() && typeAheadResults().length > 0"
-            [placeholder]="getSearchPlaceholder()" [value]="searchValue()" (input)="onSearchInput($event)"
+            [placeholder]="getSearchPlaceholder() | translate" [value]="searchValue()" (input)="onSearchInput($event)"
             (keyup.enter)="onSearch()" (focus)="onInputFocus()" (blur)="onInputBlur()" />
           <!-- Type-ahead Dropdown -->
           @if (showTypeAhead() && typeAheadResults().length > 0 && searchType() === 'container') {
@@ -47,14 +47,14 @@
         <div class="search-actions">
           <button type="button" class="btn btn-secondary" (click)="onClear()"
             [disabled]="!searchValue() && searchResults().length === 0">
-            Clear
+            {{ 'TRACKING_PAGE.BUTTONS.CLEAR' | translate }}
           </button>
           <button type="button" class="btn btn-primary" (click)="onSearch()" [disabled]="!searchValue() || isLoading()">
             @if (isLoading()) {
             <span class="spinner"></span>
-            Searching...
+            {{ 'TRACKING_PAGE.BUTTONS.SEARCHING' | translate }}
             } @else {
-            Search
+            {{ 'TRACKING_PAGE.BUTTONS.SEARCH' | translate }}
             }
           </button>
         </div>
@@ -79,9 +79,9 @@
     @if (searchResults().length === 0 && !isLoading() && !error() && !searchValue()) {
     <div class="empty-state">
       <div class="empty-state-icon">📦</div>
-      <h3 class="empty-state-title">Start Tracking Your Container</h3>
+      <h3 class="empty-state-title">{{ 'TRACKING_PAGE.EMPTY_STATE.TITLE' | translate }}</h3>
       <p class="empty-state-text">
-        Enter your Container Number, Booking Number, or BL Number above to track your shipment status.
+        {{ 'TRACKING_PAGE.EMPTY_STATE.TEXT' | translate }}
       </p>
     </div>
     }
