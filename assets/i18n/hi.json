@@ -1,0 +1,74 @@
+{
+    "HEADER": {
+        "APP_TITLE": "InTEUtion",
+        "SELECT_LANGUAGE": "भाषा चुनें",
+        "LANGUAGE": "भाषा",
+        "ENGLISH": "अंग्रेज़ी",
+        "HINDI": "हिंदी"
+    },
+    "BOOKING": {
+        "DETAILS_TITLE": "बुकिंग विवरण",
+        "REF": "संदर्भ",
+        "STATUS": "स्थिति",
+        "OFFICIAL_NUMBER": "आधिकारिक संख्या",
+        "BOOKING_DATE": "बुकिंग तिथि",
+        "LINE": "लाइन",
+        "QUOTATION": "उद्धरण",
+        "PORT_OF_LOADING": "लोडिंग का बंदरगाह",
+        "PORT_OF_DISCHARGE": "उतराई का बंदरगाह",
+        "VESSEL_VOYAGE": "जहाज / यात्रा",
+        "CARGO_STATUS": "कार्गो स्थिति",
+        "STUFFING": "स्टफिंग",
+        "DE_STUFFING": "डी-स्टफिंग",
+        "HAZ_STATUS": "खतरनाक स्थिति",
+        "BOOKING_PARTY": "बुकिंग पार्टी",
+        "SHIPPER": "शिपर",
+        "CONSIGNEE": "परेषिती",
+        "LADEN": "लदा हुआ",
+        "EMPTY": "खाली",
+        "TBA": "घोषित किया जाएगा",
+        "STUFFING_DE_STUFFING": "स्टफिंग / डी-स्टफिंग"
+    },
+    "CONTAINER": {
+        "TRACKING_TITLE": "इस बुकिंग में कंटेनर",
+        "TRACKING_EVENTS": "ट्रैकिंग घटनाएँ",
+        "NUMBER": "कंटेनर",
+        "TYPE": "प्रकार",
+        "LABEL": "कंटेनर:",
+        "TRACKING_HISTORY": "ट्रैकिंग इतिहास",
+        "EVENTS": "घटनाएँ"
+    },
+    "EVENT": {
+        "OFFICE": "कार्यालय:",
+        "PORT": "बंदरगाह:",
+        "YARD": "यार्ड:",
+        "VESSEL": "जहाज:",
+        "VOYAGE": "यात्रा:"
+    },
+    "TRACKING_PAGE": {
+        "TITLE": "अपने कंटेनर को ट्रैक करें",
+        "SUBTITLE": "कंटेनर नंबर, बुकिंग नंबर, या बीएल नंबर का उपयोग करके अपनी कंटेनर स्थिति खोजें",
+        "SEARCH_TYPE": {
+            "CONTAINER": "कंटेनर नंबर",
+            "BOOKING": "बुकिंग नंबर",
+            "BL": "बीएल नंबर"
+        },
+        "BUTTONS": {
+            "CLEAR": "साफ़ करें",
+            "SEARCH": "खोजें",
+            "SEARCHING": "खोज रहा है..."
+        },
+        "PLACEHOLDERS": {
+            "CONTAINER": "कंटेनर नंबर दर्ज करें (उदा., INTU45684)",
+            "BOOKING": "बुकिंग नंबर दर्ज करें (उदा., BK2024001)",
+            "BL": "बीएल नंबर दर्ज करें (उदा., BL2024001)"
+        },
+        "EMPTY_STATE": {
+            "TITLE": "अपने कंटेनर को ट्रैक करना शुरू करें",
+            "TEXT": "अपनी शिपमेंट स्थिति को ट्रैक करने के लिए ऊपर अपना कंटेनर नंबर, बुकिंग नंबर, या बीएल नंबर दर्ज करें।"
+        },
+        "ERRORS": {
+            "NO_BOOKING_FOUND": "बुकिंग उपलब्ध नहीं है। कृपया दूसरा कंटेनर नंबर आज़माएं।"
+        }
+    }
+}

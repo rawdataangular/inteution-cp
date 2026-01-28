@@ -1,0 +1,74 @@
+{
+    "HEADER": {
+        "APP_TITLE": "InTEUtion",
+        "SELECT_LANGUAGE": "Select Language",
+        "LANGUAGE": "Language",
+        "ENGLISH": "English",
+        "HINDI": "Hindi"
+    },
+    "BOOKING": {
+        "DETAILS_TITLE": "Booking Details",
+        "REF": "Ref",
+        "STATUS": "Status",
+        "OFFICIAL_NUMBER": "Official Number",
+        "BOOKING_DATE": "Booking Date",
+        "LINE": "Line",
+        "QUOTATION": "Quotation",
+        "PORT_OF_LOADING": "Port of Loading",
+        "PORT_OF_DISCHARGE": "Port of Discharge",
+        "VESSEL_VOYAGE": "Vessel / Voyage",
+        "CARGO_STATUS": "Cargo Status",
+        "STUFFING": "Stuffing",
+        "DE_STUFFING": "De-Stuffing",
+        "HAZ_STATUS": "Haz Status",
+        "BOOKING_PARTY": "Booking Party",
+        "SHIPPER": "Shipper",
+        "CONSIGNEE": "Consignee",
+        "LADEN": "Laden",
+        "EMPTY": "Empty",
+        "TBA": "TBA",
+        "STUFFING_DE_STUFFING": "Stuffing / De-Stuffing"
+    },
+    "CONTAINER": {
+        "TRACKING_TITLE": "Container(s) in this Booking",
+        "TRACKING_EVENTS": "Tracking Events",
+        "NUMBER": "Container",
+        "TYPE": "Type",
+        "LABEL": "Container:",
+        "TRACKING_HISTORY": "Tracking History",
+        "EVENTS": "Events"
+    },
+    "EVENT": {
+        "OFFICE": "Office:",
+        "PORT": "Port:",
+        "YARD": "Yard:",
+        "VESSEL": "Vessel:",
+        "VOYAGE": "Voyage:"
+    },
+    "TRACKING_PAGE": {
+        "TITLE": "Track Your Container",
+        "SUBTITLE": "Search for your container status using Container Number, Booking Number, or BL Number",
+        "SEARCH_TYPE": {
+            "CONTAINER": "Container Number",
+            "BOOKING": "Booking Number",
+            "BL": "BL Number"
+        },
+        "BUTTONS": {
+            "CLEAR": "Clear",
+            "SEARCH": "Search",
+            "SEARCHING": "Searching..."
+        },
+        "PLACEHOLDERS": {
+            "CONTAINER": "Enter Container Number (e.g., INTU45684)",
+            "BOOKING": "Enter Booking Number (e.g., BK2024001)",
+            "BL": "Enter BL Number (e.g., BL2024001)"
+        },
+        "EMPTY_STATE": {
+            "TITLE": "Start Tracking Your Container",
+            "TEXT": "Enter your Container Number, Booking Number, or BL Number above to track your shipment status."
+        },
+        "ERRORS": {
+            "NO_BOOKING_FOUND": "Bookings are not available. Please try another container number."
+        }
+    }
+}
