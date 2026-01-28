@@ -1,5 +1,34 @@
 @if (bookingDetails || containers.length > 0) {
+
 <div class="booking-details-section">
+  <!-- Actions Toolbar -->
+  <div class="actions-toolbar">
+    <div class="action-menu-container">
+      <button class="action-btn" (click)="toggleDownloadMenu($event)">
+        <span>⬇️ Download</span>
+      </button>
+      @if (showDownloadMenu) {
+      <div class="dropdown-menu">
+        <button (click)="downloadImage()">🖼️ Image</button>
+        <button (click)="downloadPDF()">📄 PDF</button>
+        <button (click)="downloadExcel()">📊 Excel</button>
+      </div>
+      }
+    </div>
+
+    <div class="action-menu-container">
+      <button class="action-btn" (click)="toggleShareMenu($event)">
+        <span>🔗 Share</span>
+      </button>
+      @if (showShareMenu) {
+      <div class="dropdown-menu">
+        <button (click)="shareMail()">📧 Mail</button>
+        <button (click)="shareWhatsApp()">💬 WhatsApp</button>
+      </div>
+      }
+    </div>
+  </div>
+
   <!-- Booking Details Card -->
   <!-- Booking Details Card -->
   @if (bookingDetails) {
