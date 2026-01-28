@@ -69,7 +69,7 @@
       <!-- Row 2: Route visual -->
       <div class="route-section">
         <div class="route-point start">
-          <label>Port of Loading</label>
+          <label>{{ 'BOOKING.PORT_OF_LOADING' | translate }}</label>
           <div class="value-large">{{ bookingDetails.polName }}</div>
           <div class="sub-value">
             <span class="code">{{ bookingDetails.polCode }}</span>
@@ -88,7 +88,7 @@
         </div>
 
         <div class="route-point end">
-          <label>Port of Discharge</label>
+          <label>{{ 'BOOKING.PORT_OF_DISCHARGE' | translate }}</label>
           <div class="value-large">{{ bookingDetails.podName }}</div>
           <div class="sub-value">
             <span class="code">{{ bookingDetails.podCode }}</span>
@@ -124,15 +124,15 @@
       <!-- Row 3: Vessel & Cargo -->
       <div class="info-row">
         <div class="info-item">
-          <label>Vessel / Voyage</label>
+          <label>{{ 'BOOKING.VESSEL_VOYAGE' | translate }}</label>
           <div class="value">{{ bookingDetails.vesselName || 'TBA' }} / {{ bookingDetails.voyage || 'TBA' }}</div>
         </div>
         <div class="info-item">
-          <label>Cargo Status</label>
+          <label>{{ 'BOOKING.CARGO_STATUS' | translate }}</label>
           <div class="value">{{ bookingDetails.isLaden ? 'Laden' : 'Empty' }}</div>
         </div>
         <div class="info-item">
-          <label>Stuffing / De-Stuffing</label>
+          <label>{{ 'BOOKING.STUFFING_DE_STUFFING' | translate }}</label>
           <div class="value">
             {{ bookingDetails.stuffingType || '-' }} <br>
             <span style="font-size: 0.8em; color: var(--text-secondary)">{{ bookingDetails.deStuffingType || '-'
@@ -141,7 +141,7 @@
         </div>
         <div class="info-item">
           @if (bookingDetails.hazStatus && bookingDetails.hazStatus !== 'NA') {
-          <label>Haz Status</label>
+          <label>{{ 'BOOKING.HAZ_STATUS' | translate }}</label>
           <div class="value haz-badge">{{ bookingDetails.hazStatus }}</div>
           }
         </div>
@@ -152,15 +152,15 @@
       <!-- Row 4: Parties -->
       <div class="info-row parties-row">
         <div class="info-item grow">
-          <label>Booking Party</label>
+          <label>{{ 'BOOKING.BOOKING_PARTY' | translate }}</label>
           <div class="value party">{{ bookingDetails.partyName || 'N/A' }}</div>
         </div>
         <div class="info-item grow">
-          <label>Shipper</label>
+          <label>{{ 'BOOKING.SHIPPER' | translate }}</label>
           <div class="value party">{{ bookingDetails.shipperName || 'N/A' }}</div>
         </div>
         <div class="info-item grow">
-          <label>Consignee</label>
+          <label>{{ 'BOOKING.CONSIGNEE' | translate }}</label>
           <div class="value party">{{ bookingDetails.consigneeName || 'N/A' }}</div>
         </div>
       </div>
@@ -173,7 +173,7 @@
   @if (containers.length > 0) {
   <div class="containers-section">
     <h3 class="containers-title">
-      {{ containers.length }} Container(s) in this Booking
+      {{ containers.length }} {{ 'CONTAINER.TRACKING_TITLE' | translate }}
     </h3>
 
     @for (container of containers; track container.equipmentId) {
@@ -181,7 +181,7 @@
       <!-- Container Header -->
       <div class="container-header">
         <div class="container-info">
-          <span class="container-label">Container:</span>
+          <span class="container-label">{{ 'CONTAINER.LABEL' | translate }}</span>
           <span class="container-number">{{ container.containerNumber }}</span>
           <span class="container-type">{{ container.containerType }}</span>
         </div>
@@ -192,8 +192,8 @@
       <div class="events-timeline">
         <div class="timeline-header">
           <h4 class="timeline-title">
-            Tracking History
-            <span class="event-count-badge">{{ container.events.length }} Events</span>
+            {{ 'CONTAINER.TRACKING_HISTORY' | translate }}
+            <span class="event-count-badge">{{ container.events.length }} {{ 'CONTAINER.EVENTS' | translate }}</span>
           </h4>
         </div>
 
@@ -216,27 +216,27 @@
                 <div class="event-details">
                   @if (event.officeName) {
                   <span class="detail-item">
-                    <strong>Office:</strong> {{ event.officeName }}
+                    <strong>{{ 'EVENT.OFFICE' | translate }}</strong> {{ event.officeName }}
                   </span>
                   }
                   @if (event.portName) {
                   <span class="detail-item">
-                    <strong>Port:</strong> {{ event.portName }}
+                    <strong>{{ 'EVENT.PORT' | translate }}</strong> {{ event.portName }}
                   </span>
                   }
                   @if (event.yardName) {
                   <span class="detail-item">
-                    <strong>Yard:</strong> {{ event.yardName }}
+                    <strong>{{ 'EVENT.YARD' | translate }}</strong> {{ event.yardName }}
                   </span>
                   }
                   @if (event.vesselName) {
                   <span class="detail-item">
-                    <strong>Vessel:</strong> {{ event.vesselName }}
+                    <strong>{{ 'EVENT.VESSEL' | translate }}</strong> {{ event.vesselName }}
                   </span>
                   }
                   @if (event.voyage) {
                   <span class="detail-item">
-                    <strong>Voyage:</strong> {{ event.voyage }}
+                    <strong>{{ 'EVENT.VOYAGE' | translate }}</strong> {{ event.voyage }}
                   </span>
                   }
                 </div>

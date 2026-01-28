@@ -26,13 +26,24 @@
         "CONSIGNEE": "Consignee",
         "LADEN": "Laden",
         "EMPTY": "Empty",
-        "TBA": "TBA"
+        "TBA": "TBA",
+        "STUFFING_DE_STUFFING": "Stuffing / De-Stuffing"
     },
     "CONTAINER": {
         "TRACKING_TITLE": "Container(s) in this Booking",
         "TRACKING_EVENTS": "Tracking Events",
         "NUMBER": "Container",
-        "TYPE": "Type"
+        "TYPE": "Type",
+        "LABEL": "Container:",
+        "TRACKING_HISTORY": "Tracking History",
+        "EVENTS": "Events"
+    },
+    "EVENT": {
+        "OFFICE": "Office:",
+        "PORT": "Port:",
+        "YARD": "Yard:",
+        "VESSEL": "Vessel:",
+        "VOYAGE": "Voyage:"
     },
     "TRACKING_PAGE": {
         "TITLE": "Track Your Container",

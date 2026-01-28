@@ -26,13 +26,24 @@
         "CONSIGNEE": "परेषिती",
         "LADEN": "लदा हुआ",
         "EMPTY": "खाली",
-        "TBA": "घोषित किया जाएगा"
+        "TBA": "घोषित किया जाएगा",
+        "STUFFING_DE_STUFFING": "स्टफिंग / डी-स्टफिंग"
     },
     "CONTAINER": {
         "TRACKING_TITLE": "इस बुकिंग में कंटेनर",
         "TRACKING_EVENTS": "ट्रैकिंग घटनाएँ",
         "NUMBER": "कंटेनर",
-        "TYPE": "प्रकार"
+        "TYPE": "प्रकार",
+        "LABEL": "कंटेनर:",
+        "TRACKING_HISTORY": "ट्रैकिंग इतिहास",
+        "EVENTS": "घटनाएँ"
+    },
+    "EVENT": {
+        "OFFICE": "कार्यालय:",
+        "PORT": "बंदरगाह:",
+        "YARD": "यार्ड:",
+        "VESSEL": "जहाज:",
+        "VOYAGE": "यात्रा:"
     },
     "TRACKING_PAGE": {
         "TITLE": "अपने कंटेनर को ट्रैक करें",
