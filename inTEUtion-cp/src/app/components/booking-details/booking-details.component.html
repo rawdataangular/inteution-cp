@@ -1,0 +1,219 @@
+@if (bookingDetails || containers.length > 0) {
+<div class="booking-details-section">
+  <!-- Booking Details Card -->
+  <!-- Booking Details Card -->
+  @if (bookingDetails) {
+  <div class="booking-card card compact-view">
+    <div class="booking-header-compact">
+      <div class="header-main">
+        <h2 class="booking-title">Booking Details</h2>
+        <span class="booking-ref-pill">{{ bookingDetails.number }}</span>
+      </div>
+      <div class="booking-status-badge" [class.status-active]="true">
+        {{ bookingDetails.status }}
+      </div>
+    </div>
+
+    <div class="booking-body-compact">
+      <!-- Row 1: Key Refs -->
+      <div class="info-row">
+        <div class="info-item">
+          <label>Official Number</label>
+          <div class="value highlight">{{ bookingDetails.officialNumber || bookingDetails.number }}</div>
+        </div>
+        <div class="info-item">
+          <label>Booking Date</label>
+          <div class="value">{{ formatDate(bookingDetails.bookingDate) }}</div>
+        </div>
+        <div class="info-item">
+          <label>Line</label>
+          <div class="value">{{ bookingDetails.lineCode || 'N/A' }}</div>
+        </div>
+        <div class="info-item">
+          <label>Quotation</label>
+          <div class="value">{{ bookingDetails.quotationOfficialNumber || bookingDetails.quotationNumber }}</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Row 2: Route visual -->
+      <div class="route-section">
+        <div class="route-point start">
+          <label>Port of Loading</label>
+          <div class="value-large">{{ bookingDetails.polName }}</div>
+          <div class="sub-value">
+            <span class="code">{{ bookingDetails.polCode }}</span>
+            <span class="separator">•</span>
+            {{ bookingDetails.polOfficeName }}
+          </div>
+          @if (bookingDetails.polTerminalCode) {
+          <div class="terminal-badge">{{ bookingDetails.polTerminalCode }}</div>
+          }
+        </div>
+
+        <div class="route-arrow">
+          <div class="line"></div>
+          <div class="ship-icon">🚢</div>
+          <div class="line"></div>
+        </div>
+
+        <div class="route-point end">
+          <label>Port of Discharge</label>
+          <div class="value-large">{{ bookingDetails.podName }}</div>
+          <div class="sub-value">
+            <span class="code">{{ bookingDetails.podCode }}</span>
+            <span class="separator">•</span>
+            {{ bookingDetails.podOfficeName }}
+          </div>
+          @if (bookingDetails.podTerminalCode) {
+          <div class="terminal-badge">{{ bookingDetails.podTerminalCode }}</div>
+          }
+        </div>
+      </div>
+
+      <!-- ICDs if present -->
+      @if (bookingDetails.licdName || bookingDetails.dicdName) {
+      <div class="icd-row">
+        @if (bookingDetails.licdName) {
+        <div class="info-item">
+          <label>LICD</label>
+          <div class="value">{{ bookingDetails.licdName }} ({{ bookingDetails.licdCode }})</div>
+        </div>
+        }
+        @if (bookingDetails.dicdName) {
+        <div class="info-item">
+          <label>DICD</label>
+          <div class="value">{{ bookingDetails.dicdName }} ({{ bookingDetails.dicdCode }})</div>
+        </div>
+        }
+      </div>
+      }
+
+      <div class="divider"></div>
+
+      <!-- Row 3: Vessel & Cargo -->
+      <div class="info-row">
+        <div class="info-item">
+          <label>Vessel / Voyage</label>
+          <div class="value">{{ bookingDetails.vesselName || 'TBA' }} / {{ bookingDetails.voyage || 'TBA' }}</div>
+        </div>
+        <div class="info-item">
+          <label>Cargo Status</label>
+          <div class="value">{{ bookingDetails.isLaden ? 'Laden' : 'Empty' }}</div>
+        </div>
+        <div class="info-item">
+          <label>Stuffing / De-Stuffing</label>
+          <div class="value">
+            {{ bookingDetails.stuffingType || '-' }} <br>
+            <span style="font-size: 0.8em; color: var(--text-secondary)">{{ bookingDetails.deStuffingType || '-'
+              }}</span>
+          </div>
+        </div>
+        <div class="info-item">
+          @if (bookingDetails.hazStatus && bookingDetails.hazStatus !== 'NA') {
+          <label>Haz Status</label>
+          <div class="value haz-badge">{{ bookingDetails.hazStatus }}</div>
+          }
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Row 4: Parties -->
+      <div class="info-row parties-row">
+        <div class="info-item grow">
+          <label>Booking Party</label>
+          <div class="value party">{{ bookingDetails.partyName || 'N/A' }}</div>
+        </div>
+        <div class="info-item grow">
+          <label>Shipper</label>
+          <div class="value party">{{ bookingDetails.shipperName || 'N/A' }}</div>
+        </div>
+        <div class="info-item grow">
+          <label>Consignee</label>
+          <div class="value party">{{ bookingDetails.consigneeName || 'N/A' }}</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  }
+
+  <!-- Containers with Events -->
+  @if (containers.length > 0) {
+  <div class="containers-section">
+    <h3 class="containers-title">
+      {{ containers.length }} Container(s) in this Booking
+    </h3>
+
+    @for (container of containers; track container.equipmentId) {
+    <div class="container-tracking-card card">
+      <!-- Container Header -->
+      <div class="container-header">
+        <div class="container-info">
+          <span class="container-label">Container:</span>
+          <span class="container-number">{{ container.containerNumber }}</span>
+          <span class="container-type">{{ container.containerType }}</span>
+        </div>
+      </div>
+
+      <!-- Events Timeline -->
+      @if (container.events && container.events.length > 0) {
+      <div class="events-timeline">
+        <h4 class="timeline-title">Tracking Events</h4>
+        <div class="timeline">
+          @for (event of container.events; track event.id) {
+          <div class="timeline-item">
+            <div class="timeline-marker" [class]="getEventStatusClass(event.eventCode)">
+              <span class="event-icon">{{ getEventIcon(event.eventCode) }}</span>
+            </div>
+            <div class="timeline-content">
+              <div class="event-header">
+                <span class="event-name">{{ event.eventName }}</span>
+                <span class="event-date">{{ formatDate(event.eventDate) }}</span>
+              </div>
+              <div class="event-description">{{ event.eventDescription }}</div>
+              <div class="event-details">
+                @if (event.officeName) {
+                <span class="detail-item">
+                  <strong>Office:</strong> {{ event.officeName }}
+                </span>
+                }
+                @if (event.portName) {
+                <span class="detail-item">
+                  <strong>Port:</strong> {{ event.portName }}
+                </span>
+                }
+                @if (event.yardName) {
+                <span class="detail-item">
+                  <strong>Yard:</strong> {{ event.yardName }}
+                </span>
+                }
+                @if (event.vesselName) {
+                <span class="detail-item">
+                  <strong>Vessel:</strong> {{ event.vesselName }}
+                </span>
+                }
+                @if (event.voyage) {
+                <span class="detail-item">
+                  <strong>Voyage:</strong> {{ event.voyage }}
+                </span>
+                }
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+      } @else {
+      <div class="no-events">
+        <p>No tracking events available for this container.</p>
+      </div>
+      }
+    </div>
+    }
+  </div>
+  }
+</div>
+}

@@ -2,10 +2,11 @@ import { Component, signal, inject, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ContainerTrackingService, ContainerStatus } from '../../services/container-tracking.service';
+import { BookingDetailsComponent } from '../../components/booking-details/booking-details.component';
 
 @Component({
   selector: 'app-container-tracking',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, BookingDetailsComponent],
   templateUrl: './container-tracking.component.html',
   styleUrl: './container-tracking.component.css'
 })
@@ -20,6 +21,11 @@ export class ContainerTrackingComponent {
   error = this.trackingService.getError();
   typeAheadResults = this.trackingService.getTypeAheadResults();
   showTypeAhead = this.trackingService.getShowTypeAhead();
+  
+  // Booking details
+  bookingDetails = this.trackingService.getBookingDetailsSignal();
+  containersWithEvents = this.trackingService.getContainersWithEvents();
+  isLoadingBooking = this.trackingService.getIsLoadingBooking();
 
   constructor() {
     // Watch for search value changes and trigger type-ahead for container search
